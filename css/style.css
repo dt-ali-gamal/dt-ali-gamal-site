@@ -159,7 +159,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   letter-spacing:.005em;text-decoration:none;text-align:center;
   transition:filter .18s ease,transform .18s ease,background-color .18s ease,border-color .18s ease;
 }
-.btn-purple{background:#8043E6;color:#fff;border:2px solid #8043E6}
+.btn-purple{background:linear-gradient(135deg,#8043E6 0%,#55299c 55%,#0d0a14 100%);color:#fff;border:0}
 .btn-purple:hover{filter:brightness(1.09)}
 .btn-outline-purple{background:transparent;color:#fff;border:2px solid #5f5878}
 .btn-outline-purple:hover{border-color:#a862f8}
