@@ -140,6 +140,7 @@ function casePage(c, prev, next) {
     '  <section class="wrap case-interactive">',
     c.html_label ? `    <p class="case-interactive-label">${esc(c.html_label)}</p>` : '',
     `    <div class="case-interactive-frame"><iframe src="${esc(rel(hf, '../'))}" title="${esc(c.html_label || c.title)}" loading="lazy" allow="fullscreen" allowfullscreen sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock allow-modals"></iframe></div>`,
+    `    <p class="case-interactive-link"><a href="${esc(rel(hf, '../'))}" target="_blank" rel="noopener">Open full screen \u2197</a></p>`,
     '  </section>'].filter(Boolean)) : '';
   s = put(s, 'CASE_INTERACTIVE', interactive);
   s = put(s, 'FOOTER_LINKS', footerLinks('../'));
