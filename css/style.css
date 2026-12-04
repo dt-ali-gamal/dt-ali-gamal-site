@@ -384,3 +384,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .case-interactive-link a{color:var(--dim);border-bottom:1px solid var(--card-line)}
 .case-interactive-link a:hover{color:#fff}
 @media (max-width:900px){.case-interactive{margin-top:34px}.case-interactive-frame iframe{height:75vh;min-height:520px}}
+
+/* why choose me */
+.why-title{font-family:var(--display);font-weight:700;font-size:clamp(30px,3.4vw,52px);letter-spacing:-.02em;line-height:1;margin:6px 0 30px}
+.why-list{list-style:none;margin:0;padding:0;max-width:980px}
+.why-list li{display:grid;grid-template-columns:64px 1fr;align-items:baseline;gap:16px;padding:20px 0;border-top:1px solid var(--hair)}
+.why-list li:last-child{border-bottom:1px solid var(--hair)}
+.why-n{font-family:var(--mono);font-size:10.5px;letter-spacing:.238em;color:var(--accent)}
+.why-t{font-family:var(--body);font-size:clamp(17px,1.7vw,24px);line-height:1.5;color:var(--fg);text-align:left}
+.why-t bdi,.why-t span[lang=ar]{font-family:var(--body),"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif}
+@media (max-width:900px){.why-title{margin-bottom:20px}.why-list li{grid-template-columns:40px 1fr;gap:10px;padding:15px 0}}
