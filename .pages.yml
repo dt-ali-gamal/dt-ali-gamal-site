@@ -1,6 +1,14 @@
 media:
-  input: assets/cases
-  output: /assets/cases
+  - name: images
+    label: Images
+    input: assets/cases
+    output: /assets/cases
+    categories: [image]
+  - name: interactive
+    label: Interactive HTML files
+    input: assets/interactive
+    output: /assets/interactive
+    extensions: [html]
 
 content:
   - name: cases
@@ -43,6 +51,14 @@ content:
         label: Images
         type: image
         list: true
+      - name: html_file
+        label: Interactive HTML file (optional)
+        type: file
+        options:
+          media: interactive
+      - name: html_label
+        label: Caption for the interactive part (optional)
+        type: string
       - name: description
         label: Description
         type: text

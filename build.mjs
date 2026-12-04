@@ -137,6 +137,13 @@ function casePage(c, prev, next) {
   s = put(s, 'CASE_TEXT', block(paras.map((p) => `        <p>${esc(p.replace(/\n/g, ' '))}</p>`)));
   s = put(s, 'CASE_FIGURES', block(figLines));
   s = put(s, 'CASE_NAV', block(navLines));
+  const hf = String(c.html_file || '').trim();
+  const interactive = hf ? block([
+    '  <section class="wrap case-interactive">',
+    c.html_label ? `    <p class="case-interactive-label">${esc(c.html_label)}</p>` : '',
+    `    <div class="case-interactive-frame"><iframe src="${esc(rel(hf, '../'))}" title="${esc(c.html_label || c.title)}" loading="lazy" allow="fullscreen" allowfullscreen sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock allow-modals"></iframe></div>`,
+    '  </section>'].filter(Boolean)) : '';
+  s = put(s, 'CASE_INTERACTIVE', interactive);
   s = put(s, 'FOOTER_LINKS', footerLinks('../'));
   return s;
 }
