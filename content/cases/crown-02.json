@@ -1,0 +1,22 @@
+{
+  "title": "Two Crowns — Lower Left Premolars",
+  "category": "Crown",
+  "order": 40,
+  "note": "Sample case — placeholder content until the real case files are added",
+  "facts": [
+    {
+      "label": "Category",
+      "value": "Crown"
+    },
+    {
+      "label": "Design",
+      "value": "exocad"
+    },
+    {
+      "label": "Status",
+      "value": "Sample"
+    }
+  ],
+  "description": "A sample case page. Two adjacent crowns on the lower left premolars, designed together so the occlusal contacts stay even across both units.\n\nReplace this text with the real case notes when the case files are added.",
+  "images": []
+}

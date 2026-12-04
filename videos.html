@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Videos — DT. Ali Gamal</title>
+<meta name="description" content="Case walkthroughs and educational videos on digital dental design.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="preload" href="assets/fonts/archivo.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="DT. Ali Gamal — home">
+      <img class="brand-mark" src="assets/img/logo-mark.png" alt="" width="1200" height="577">
+      <span class="brand-name">DT. Ali Gamal</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+        <a href="index.html" data-page="index.html">Home</a>
+        <a href="cases.html" data-page="cases.html">My Cases</a>
+        <a href="videos.html" data-page="videos.html">My Videos</a>
+        <a href="about.html" data-page="about.html">About</a>
+        <a href="contact.html" data-page="contact.html">Contact</a>
+    </nav>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="wrap">
+    <ul>
+          <li><a href="index.html" data-page="index.html">Home</a></li>
+          <li><a href="cases.html" data-page="cases.html">My Cases</a></li>
+          <li><a href="videos.html" data-page="videos.html">My Videos</a></li>
+          <li><a href="about.html" data-page="about.html">About</a></li>
+          <li><a href="contact.html" data-page="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</div>
+<main>
+  <section class="page-head wrap">
+    <p class="label">Videos</p>
+    <h1 class="page-title">My Videos</h1>
+    <p class="page-lede">Case walkthroughs and educational videos, playing right here on the site. The three below are samples until the real videos are uploaded.</p>
+  </section>
+  <section class="wrap">
+    <div class="grid-videos">
+      <button class="video-card" data-video="assets/video/sample-01.mp4" data-title="Crown design walkthrough">
+        <div class="video-cover">
+          <img src="assets/video/sample-01.jpg" alt="" width="960" height="540" loading="lazy">
+          <span class="play"><span></span></span>
+        </div>
+        <p class="video-title">Crown design walkthrough</p>
+        <p class="video-desc">A short walkthrough of a single crown, from the scan to the finished design.</p>
+      </button>
+      <button class="video-card" data-video="assets/video/sample-02.mp4" data-title="Full arch assembly">
+        <div class="video-cover">
+          <img src="assets/video/sample-02.jpg" alt="" width="960" height="540" loading="lazy">
+          <span class="play"><span></span></span>
+        </div>
+        <p class="video-title">Full arch assembly</p>
+        <p class="video-desc">How a full arch comes together on four implants, piece by piece.</p>
+      </button>
+      <button class="video-card" data-video="assets/video/sample-03.mp4" data-title="exocad timelapse">
+        <div class="video-cover">
+          <img src="assets/video/sample-03.jpg" alt="" width="960" height="540" loading="lazy">
+          <span class="play"><span></span></span>
+        </div>
+        <p class="video-title">exocad timelapse</p>
+        <p class="video-desc">A design session sped up, start to finish.</p>
+      </button>
+    </div>
+  </section>
+</main>
+<div class="modal" id="videoModal" hidden>
+  <div class="modal-inner">
+    <button class="modal-close">Close</button>
+    <video controls playsinline preload="none"></video>
+    <p class="modal-title"></p>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-line">DT. Ali Gamal — Dental Technician | Digital Dentistry</p>
+    <ul class="footer-links">
+<!--@FOOTER_LINKS-->
+    </ul>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

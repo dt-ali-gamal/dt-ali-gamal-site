@@ -1,0 +1,79 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "assets/cases"
+public_folder: "/assets/cases"
+
+locale: en
+logo_url: /assets/img/logo-mark.png
+
+collections:
+  - name: cases
+    label: Cases
+    label_singular: Case
+    folder: "content/cases"
+    create: true
+    delete: true
+    format: json
+    extension: json
+    identifier_field: title
+    summary: "{{title}}"
+    sortable_fields: [order, title]
+    fields:
+      - { name: title, label: Case name, widget: string }
+      - name: category
+        label: Category
+        widget: select
+        options:
+          - Crown
+          - Bridge
+          - Full Arch
+          - Implant-Supported Restorations
+          - Veneer
+      - { name: order, label: "Order (lower shows first)", widget: number, default: 100, value_type: int, required: false }
+      - { name: note, label: "Small note under the title (optional)", widget: string, required: false }
+      - name: images
+        label: Images
+        widget: list
+        required: false
+        field: { name: image, label: Image, widget: image }
+      - { name: description, label: Description, widget: text, required: false }
+      - name: facts
+        label: "Facts (optional)"
+        widget: list
+        required: false
+        fields:
+          - { name: label, label: Label, widget: string }
+          - { name: value, label: Value, widget: string }
+
+  - name: pages
+    label: Page text
+    format: json
+    files:
+      - name: site
+        label: About & Contact
+        file: "content/site.json"
+        fields:
+          - label: About
+            name: about
+            widget: object
+            fields:
+              - { name: paragraphs, label: Paragraphs, widget: list, field: { name: p, label: Paragraph, widget: text } }
+              - { name: note, label: "Small line at the end", widget: string, required: false }
+          - { name: cases_lede, label: "My Cases page intro", widget: text, required: false }
+          - label: Contact
+            name: contact
+            widget: object
+            fields:
+              - { name: lede, label: Contact page intro, widget: text, required: false }
+              - { name: whatsapp_url, label: WhatsApp link, widget: string, required: false }
+              - { name: whatsapp_label, label: WhatsApp shown text, widget: string, required: false }
+              - { name: facebook_url, label: Facebook link, widget: string, required: false }
+              - { name: facebook_label, label: Facebook shown text, widget: string, required: false }
+              - { name: instagram_url, label: Instagram link, widget: string, required: false }
+              - { name: instagram_label, label: Instagram shown text, widget: string, required: false }
+              - { name: tiktok_url, label: TikTok link, widget: string, required: false }
+              - { name: tiktok_label, label: TikTok shown text, widget: string, required: false }
+              - { name: email, label: Email address, widget: string, required: false }
+              - { name: email_label, label: "Email shown text (optional)", widget: string, required: false }

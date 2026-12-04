@@ -1,0 +1,22 @@
+{
+  "title": "Full Arch — Upper, Four Implants",
+  "category": "Full Arch",
+  "order": 50,
+  "note": "Sample case — placeholder content until the real case files are added",
+  "facts": [
+    {
+      "label": "Category",
+      "value": "Full Arch"
+    },
+    {
+      "label": "Design",
+      "value": "exocad"
+    },
+    {
+      "label": "Status",
+      "value": "Sample"
+    }
+  ],
+  "description": "A sample case page. A full upper arch on four implants, designed as one piece with the screw channels placed to come out through the occlusal surface.\n\nReplace this text with the real case notes when the case files are added.",
+  "images": []
+}

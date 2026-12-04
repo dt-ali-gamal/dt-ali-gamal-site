@@ -1,0 +1,22 @@
+{
+  "title": "Three-Unit Bridge — Lower Left",
+  "category": "Bridge",
+  "order": 10,
+  "note": "Sample case — placeholder content until the real case files are added",
+  "facts": [
+    {
+      "label": "Category",
+      "value": "Bridge"
+    },
+    {
+      "label": "Design",
+      "value": "exocad"
+    },
+    {
+      "label": "Status",
+      "value": "Sample"
+    }
+  ],
+  "description": "A sample case page. A three-unit bridge on the lower left, designed with the pontic shaped to sit clean on the ridge.\n\nReplace this text with the real case notes when the case files are added.",
+  "images": []
+}

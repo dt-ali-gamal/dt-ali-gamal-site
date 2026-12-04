@@ -1,0 +1,22 @@
+{
+  "title": "Single Crown — Upper Right First Molar",
+  "category": "Crown",
+  "order": 30,
+  "note": "Sample case — placeholder content until the real case files are added",
+  "facts": [
+    {
+      "label": "Category",
+      "value": "Crown"
+    },
+    {
+      "label": "Design",
+      "value": "exocad"
+    },
+    {
+      "label": "Status",
+      "value": "Sample"
+    }
+  ],
+  "description": "A sample case page. The crown was modelled in exocad on a scan of the prepared upper right first molar, with the contacts and occlusion checked before the design was sent to the lab.\n\nReplace this text with the real case notes, the material used and anything worth pointing out about the design.",
+  "images": []
+}

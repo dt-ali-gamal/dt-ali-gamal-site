@@ -1,0 +1,22 @@
+{
+  "title": "Implant-Supported Bar — Upper Arch",
+  "category": "Implant-Supported Restorations",
+  "order": 70,
+  "note": "Sample case — placeholder content until the real case files are added",
+  "facts": [
+    {
+      "label": "Category",
+      "value": "Implant-Supported"
+    },
+    {
+      "label": "Design",
+      "value": "exocad"
+    },
+    {
+      "label": "Status",
+      "value": "Sample"
+    }
+  ],
+  "description": "A sample case page. A milled bar on four upper implants with a removable overdenture, designed from the scan bodies in exocad.\n\nReplace this text with the real case notes when the case files are added.",
+  "images": []
+}

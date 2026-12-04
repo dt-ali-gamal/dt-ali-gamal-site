@@ -1,0 +1,22 @@
+{
+  "title": "Implant-Supported Bridge — Lower Arch",
+  "category": "Implant-Supported Restorations",
+  "order": 80,
+  "note": "Sample case — placeholder content until the real case files are added",
+  "facts": [
+    {
+      "label": "Category",
+      "value": "Implant-Supported"
+    },
+    {
+      "label": "Design",
+      "value": "exocad"
+    },
+    {
+      "label": "Status",
+      "value": "Sample"
+    }
+  ],
+  "description": "A sample case page. A screw-retained bridge on five lower implants, with the emergence profiles shaped to keep the tissue clean.\n\nReplace this text with the real case notes when the case files are added.",
+  "images": []
+}

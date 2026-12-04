@@ -1,0 +1,22 @@
+{
+  "title": "Veneer Set — Upper Anterior Eight",
+  "category": "Veneer",
+  "order": 100,
+  "note": "Sample case — placeholder content until the real case files are added",
+  "facts": [
+    {
+      "label": "Category",
+      "value": "Veneer"
+    },
+    {
+      "label": "Design",
+      "value": "exocad"
+    },
+    {
+      "label": "Status",
+      "value": "Sample"
+    }
+  ],
+  "description": "A sample case page. Eight upper anterior veneers, carried into the first premolars so the smile line widens naturally.\n\nReplace this text with the real case notes when the case files are added.",
+  "images": []
+}

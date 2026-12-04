@@ -1,0 +1,22 @@
+{
+  "title": "Full Arch — Lower, Four Implants",
+  "category": "Full Arch",
+  "order": 60,
+  "note": "Sample case — placeholder content until the real case files are added",
+  "facts": [
+    {
+      "label": "Category",
+      "value": "Full Arch"
+    },
+    {
+      "label": "Design",
+      "value": "exocad"
+    },
+    {
+      "label": "Status",
+      "value": "Sample"
+    }
+  ],
+  "description": "A sample case page. A full lower arch on four implants, checked for left and right symmetry and for contacts in excursive movements.\n\nReplace this text with the real case notes when the case files are added.",
+  "images": []
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Four-Unit Bridge — Upper Anterior",
+  "category": "Bridge",
+  "order": 20,
+  "note": "Sample case — placeholder content until the real case files are added",
+  "facts": [
+    {
+      "label": "Category",
+      "value": "Bridge"
+    },
+    {
+      "label": "Design",
+      "value": "exocad"
+    },
+    {
+      "label": "Status",
+      "value": "Sample"
+    }
+  ],
+  "description": "A sample case page. A four-unit anterior bridge, designed with the incisal line and the midline checked against the face before the design was finished.\n\nReplace this text with the real case notes when the case files are added.",
+  "images": []
+}
