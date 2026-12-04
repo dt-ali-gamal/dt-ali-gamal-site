@@ -3,13 +3,11 @@ import { join } from 'node:path';
 
 const ROOT = process.cwd();
 const DIST = join(ROOT, 'dist');
-const CATS = [
-  ['Crown', 'Crown'],
-  ['Bridge', 'Bridge'],
-  ['Full Arch', 'Full Arch'],
-  ['Implant-Supported Restorations', 'Implant-Supported'],
-  ['Veneer', 'Veneer'],
-];
+const catDir = join(ROOT, 'content/categories');
+const CATS = (existsSync(catDir) ? readdirSync(catDir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(join(catDir, f), 'utf8'))) : [])
+  .filter((c) => c && c.name)
+  .sort((a, b) => (Number(a.order) || 9999) - (Number(b.order) || 9999) || String(a.name).localeCompare(String(b.name)))
+  .map((c) => [c.name, c.short_label || c.name]);
 const label = (v) => { const f = CATS.find((c) => c[0] === v); return f ? f[1] : v; };
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const pad = (n) => String(n).padStart(2, '0');

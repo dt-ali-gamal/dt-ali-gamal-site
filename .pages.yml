@@ -30,16 +30,13 @@ content:
         type: string
         required: true
       - name: category
-        label: Category
-        type: select
+        label: Category (group)
+        type: reference
         required: true
         options:
-          values:
-            - Crown
-            - Bridge
-            - Full Arch
-            - Implant-Supported Restorations
-            - Veneer
+          collection: categories
+          value: '{fields.name}'
+          label: '{fields.name}'
       - name: order
         label: Order (lower shows first)
         type: number
@@ -73,6 +70,32 @@ content:
           - name: value
             label: Value
             type: string
+
+  - name: categories
+    label: Categories (groups)
+    type: collection
+    path: content/categories
+    format: json
+    filename: "{primary}.json"
+    view:
+      primary: name
+      fields: [name, order]
+      sort: [order, name]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: name
+        label: Group name
+        type: string
+        required: true
+      - name: short_label
+        label: Shorter name for headings (optional)
+        type: string
+      - name: order
+        label: Order (lower shows first)
+        type: number
+        default: 100
 
   - name: site
     label: About & Contact
