@@ -150,6 +150,18 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 }
 .link-more:hover{color:#fff}
 
+/* ---------- whatsapp cta ---------- */
+.wa-cta{margin-top:64px;margin-bottom:6px}
+.wa-btn{display:inline-flex;align-items:center;gap:13px;background:#25D366;color:#fff;border-radius:999px;padding:17px 30px 17px 26px;min-height:56px;font-family:var(--body);font-weight:600;font-size:17px;line-height:1;text-decoration:none;transition:filter .18s ease,transform .18s ease;box-shadow:0 10px 30px rgba(37,211,102,.16)}
+.wa-btn:hover{filter:brightness(1.08)}
+.wa-btn:active{transform:translateY(1px)}
+.wa-btn:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.wa-glyph{width:24px;height:24px;flex:none;fill:#fff}
+@media (max-width:900px){
+  .wa-cta{margin-top:44px}
+  .wa-btn{display:flex;width:100%;justify-content:center;padding:17px 22px;font-size:16px;min-height:54px}
+}
+
 /* ---------- case cards ---------- */
 .grid-cases{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
 .grid-cases.cols-3{grid-template-columns:repeat(3,1fr);gap:28px}
