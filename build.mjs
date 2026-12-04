@@ -106,6 +106,33 @@ function categoryBlocks() {
   return block(lines);
 }
 
+
+const FIT_SCRIPT = `<script>
+(function(){
+  var CSS = '@media (max-width:700px){' +
+    '.cad-sidebar,.cad-engine-build,.cad-background-icon,.cad-show-hide-seperator,.cad-main-button,.cad-list-camera-fov{display:none!important}' +
+    'html:not(.ec-open) .cad-show-hide-list{display:none!important}' +
+    '.cad-main-folder-button{z-index:20!important}' +
+    '}';
+  document.querySelectorAll('iframe[data-fit]').forEach(function(f){
+    function apply(){
+      try {
+        var d = f.contentDocument; if (!d || !d.head) return;
+        if (!d.getElementById('ec-fit')) {
+          var s = d.createElement('style'); s.id = 'ec-fit'; s.textContent = CSS; d.head.appendChild(s);
+          d.addEventListener('click', function(e){
+            var t = e.target; if (t && t.closest && t.closest('.cad-main-folder-button')) d.documentElement.classList.toggle('ec-open');
+          }, true);
+        }
+        f.contentWindow.dispatchEvent(new Event('resize'));
+      } catch (e) {}
+    }
+    f.addEventListener('load', function(){ [0,400,1500,4000].forEach(function(t){ setTimeout(apply, t); }); });
+    window.addEventListener('orientationchange', function(){ setTimeout(apply, 300); });
+  });
+})();
+</script>`;
+
 function casePage(c, prev, next) {
   let s = rd(join(ROOT, 'templates/case.html'));
   const facts = [{ label: 'Category', value: label(c.category) }].concat((c.facts || []).filter((f) => f && f.label && String(f.label).toLowerCase() !== 'category'));
@@ -139,9 +166,10 @@ function casePage(c, prev, next) {
   const interactive = hf ? block([
     '  <section class="wrap case-interactive">',
     c.html_label ? `    <p class="case-interactive-label">${esc(c.html_label)}</p>` : '',
-    `    <div class="case-interactive-frame"><iframe src="${esc(rel(hf, '../'))}" title="${esc(c.html_label || c.title)}" loading="lazy" allow="fullscreen" allowfullscreen sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock allow-modals"></iframe></div>`,
+    `    <div class="case-interactive-frame"><iframe data-fit src="${esc(rel(hf, '../'))}" title="${esc(c.html_label || c.title)}" loading="lazy" allow="fullscreen" allowfullscreen sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock allow-modals"></iframe></div>`,
     `    <p class="case-interactive-link"><a href="${esc(rel(hf, '../'))}" target="_blank" rel="noopener">Open full screen \u2197</a></p>`,
-    '  </section>'].filter(Boolean)) : '';
+    '  </section>',
+    FIT_SCRIPT].filter(Boolean)) : '';
   s = put(s, 'CASE_INTERACTIVE', interactive);
   s = put(s, 'FOOTER_LINKS', footerLinks('../'));
   return s;
