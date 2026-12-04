@@ -1,0 +1,11 @@
+{
+  "title": "Veneer Set — Upper Anterior Six",
+  "category": "Veneer",
+  "order": 10,
+  "description": "A digital veneer design for six upper anterior teeth, designed in exocad.",
+  "images": [
+    "/assets/cases/veneer-set-upper-anterior-six.jpg"
+  ],
+  "html_file": "/assets/interactive/veneer-set-upper-anterior-six.html",
+  "html_label": "Interactive viewer"
+}
