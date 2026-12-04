@@ -11,8 +11,11 @@ content:
     filename: "{primary}.json"
     view:
       primary: title
-      sort: order
       fields: [title, category, order]
+      sort: [order, title]
+      default:
+        sort: order
+        order: asc
     fields:
       - name: title
         label: Case name
