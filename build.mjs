@@ -18,6 +18,7 @@ const put = (s, marker, html) => s.split('<!--@' + marker + '-->').join(html);
 const trimTo = (t, n) => { if (t.length <= n) return t; const cut = t.slice(0, n); const i = cut.lastIndexOf(' '); return (i > 40 ? cut.slice(0, i) : cut) + '\u2026'; };
 const plain = (md) => String(md ?? '').replace(/[#*_>`]/g, '').replace(/\s+/g, ' ').trim();
 const block = (lines) => lines.join('\n');
+const rel = (p, prefix = '') => (String(p || '').startsWith('/') ? prefix + String(p).slice(1) : String(p || ''));
 
 const site = JSON.parse(rd(join(ROOT, 'content/site.json')));
 const casesDir = join(ROOT, 'content/cases');
@@ -63,9 +64,9 @@ function contactList() {
   return block(lines);
 }
 
-const frame = (c, placeholderLabel, num, indent) => {
+const frame = (c, placeholderLabel, num, prefix = '') => {
   const cover = (c.images || []).filter(Boolean)[0];
-  if (cover) return `<div class="ph-img"><img src="${esc(cover)}" alt="${esc(c.title)}" loading="lazy"></div>`;
+  if (cover) return `<div class="ph-img"><img src="${esc(rel(cover, prefix))}" alt="${esc(c.title)}" loading="lazy"></div>`;
   return `<div class="ph"><span class="ph-num">${pad(num)}</span><span class="ph-label">${esc(placeholderLabel)}</span></div>`;
 };
 
@@ -117,7 +118,7 @@ function casePage(c, prev, next) {
   const figLines = imgs.length
     ? imgs.flatMap((src, i) => [
       '        <figure class="case-figure">',
-      `          <div class="ph-img"><img src="${esc(src)}" alt="${esc(c.title)} — image ${i + 1}" loading="lazy"></div>`,
+      `          <div class="ph-img"><img src="${esc(rel(src, '../'))}" alt="${esc(c.title)} — image ${i + 1}" loading="lazy"></div>`,
       '        </figure>'])
     : ['        <figure class="case-figure">',
       '          <div class="ph"><span class="ph-num">01</span><span class="ph-label">Image coming soon</span></div>',

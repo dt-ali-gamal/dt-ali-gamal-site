@@ -1,0 +1,114 @@
+media:
+  input: assets/cases
+  output: /assets/cases
+
+content:
+  - name: cases
+    label: Cases
+    type: collection
+    path: content/cases
+    format: json
+    filename: "{primary}.json"
+    view:
+      primary: title
+      sort: order
+      fields: [title, category, order]
+    fields:
+      - name: title
+        label: Case name
+        type: string
+        required: true
+      - name: category
+        label: Category
+        type: select
+        required: true
+        options:
+          values:
+            - Crown
+            - Bridge
+            - Full Arch
+            - Implant-Supported Restorations
+            - Veneer
+      - name: order
+        label: Order (lower shows first)
+        type: number
+        default: 100
+      - name: note
+        label: Small note under the title (optional)
+        type: string
+      - name: images
+        label: Images
+        type: image
+        list: true
+      - name: description
+        label: Description
+        type: text
+      - name: facts
+        label: Facts (optional)
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Label
+            type: string
+          - name: value
+            label: Value
+            type: string
+
+  - name: site
+    label: About & Contact
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - name: about
+        label: About page
+        type: object
+        fields:
+          - name: paragraphs
+            label: Paragraphs
+            type: text
+            list: true
+          - name: note
+            label: Small line at the end
+            type: string
+      - name: cases_lede
+        label: My Cases page intro
+        type: text
+      - name: contact
+        label: Contact page and footer
+        type: object
+        fields:
+          - name: lede
+            label: Contact page intro
+            type: text
+          - name: whatsapp_url
+            label: WhatsApp link
+            type: string
+          - name: whatsapp_label
+            label: WhatsApp shown text
+            type: string
+          - name: facebook_url
+            label: Facebook link
+            type: string
+          - name: facebook_label
+            label: Facebook shown text
+            type: string
+          - name: instagram_url
+            label: Instagram link
+            type: string
+          - name: instagram_label
+            label: Instagram shown text
+            type: string
+          - name: tiktok_url
+            label: TikTok link
+            type: string
+          - name: tiktok_label
+            label: TikTok shown text
+            type: string
+          - name: email
+            label: Email address
+            type: string
+          - name: email_label
+            label: Email shown text (optional)
+            type: string
