@@ -6,7 +6,6 @@ media_folder: "assets/cases"
 public_folder: "/assets/cases"
 
 locale: en
-logo_url: /assets/img/logo-mark.png
 
 collections:
   - name: cases
