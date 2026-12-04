@@ -411,17 +411,16 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 /* why choose me */
 .why{border-top:1px solid var(--hair);padding-top:56px;padding-bottom:24px}
-.why-head{display:block;margin-bottom:44px}
+.why-head{display:flex;justify-content:space-between;align-items:baseline;gap:32px;flex-wrap:wrap;margin-bottom:44px}
 .why-title{font-family:var(--display);font-weight:800;font-size:clamp(40px,6.4vw,104px);letter-spacing:-.025em;line-height:.95;margin:0;color:var(--fg)}
-.why-title-ar{font-weight:700;letter-spacing:0;line-height:1.25;color:var(--accent);width:fit-content;margin:.06em 0 0}
-.why-body{max-width:1040px;text-align:left;font-weight:500}
+.why-title-ar{font-weight:700;letter-spacing:0;line-height:1.25;color:var(--accent)}
+.why-body{max-width:1040px;margin-left:auto;text-align:right;font-weight:500}
 .why-lead{text-wrap:balance;font-weight:500;font-size:clamp(20px,2.1vw,30px);line-height:1.75;color:var(--fg);margin:0 0 22px}
-.why-sub{font-family:var(--mono);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:48px 0 8px;text-align:left}
+.why-sub{font-family:var(--mono);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:48px 0 8px;text-align:right}
 .why-list{list-style:none;margin:0;padding:0}
 .why-list li{padding:22px 0;border-top:1px solid var(--hair);font-size:clamp(17px,1.6vw,22px);line-height:1.8;color:#d6d3cf;font-weight:500}
 .why-list li:last-child{border-bottom:1px solid var(--hair)}
 .why-list strong,.why-goal strong{display:inline-block;direction:ltr;unicode-bidi:isolate;font-family:var(--mono);font-weight:700;font-size:.78em;letter-spacing:.08em;color:var(--accent);margin-inline-end:.6em}
-.why-goal .goal-slash{opacity:.55}
-.why-goal .goal-ar{font-family:var(--body);font-weight:700;letter-spacing:0;font-size:1.14em}
+.why-goal .goal-ar{font-family:var(--body);font-weight:700;letter-spacing:0;font-size:1.12em}
 .why-goal{font-size:clamp(19px,1.9vw,27px);line-height:1.75;color:var(--fg);margin:40px 0 0;padding:26px 0 0}
-@media (max-width:900px){.why{padding-top:36px}.why-head{margin-bottom:26px}.why-title{font-size:clamp(38px,12vw,64px)}.why-list li{padding:16px 0}.why-sub{margin-top:34px}}
+@media (max-width:900px){.why{padding-top:36px}.why-head{margin-bottom:26px;gap:6px}.why-title{font-size:clamp(38px,12vw,64px)}.why-title-ar{width:100%;text-align:right}.why-list li{padding:16px 0}.why-sub{margin-top:34px}}
