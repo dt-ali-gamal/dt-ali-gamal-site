@@ -28,11 +28,10 @@ function footerLinks(base = '') {
   const c = site.contact || {};
   const items = [];
   const push = (href, text) => { if (href) items.push(`      <li><a href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a></li>`); };
+  // Footer carries WhatsApp and Facebook only, matching the contact page (Ali, Dec 4).
+  // Instagram, TikTok and the email address stay in content/site.json so they can be restored here.
   push(c.whatsapp_url, 'WhatsApp');
   push(c.facebook_url, 'Facebook');
-  push(c.instagram_url, 'Instagram');
-  push(c.tiktok_url, 'TikTok');
-  items.push(`      <li><a href="${base}contact.html#email">Email</a></li>`);
   return items.join('\n');
 }
 
