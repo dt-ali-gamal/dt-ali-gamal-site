@@ -186,7 +186,7 @@ const home = [];
 for (const [cat] of CATS) { const c = cases.find((x) => x.category === cat); if (c) home.push(c); }
 
 const pages = {
-  'index.html': { CASES_HOME: homeCards(home.slice(0, 5)), CASE_COUNT: pad(Math.min(home.length, 5)), CONTACT_LIST: contactList(), FOOTER_LINKS: footerLinks() },
+  'index.html': { CASES_HOME: homeCards(home.slice(0, 5)), CASE_COUNT: pad(Math.min(home.length, 5)), FOOTER_LINKS: footerLinks() },
   'cases.html': { CASES_ALL: categoryBlocks(), CASES_LEDE: esc(site.cases_lede || ''), FOOTER_LINKS: footerLinks() },
   'videos.html': { FOOTER_LINKS: footerLinks() },
   'about.html': { ABOUT_TEXT: block(aboutLines), FOOTER_LINKS: footerLinks() },

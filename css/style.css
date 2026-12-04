@@ -150,22 +150,21 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 }
 .link-more:hover{color:#fff}
 
-/* ---------- home contact block ---------- */
-.contact-block{scroll-margin-top:24px}
-#contact-options{scroll-margin-top:24px}
-.contact-cta-row{margin:0 0 34px}
-.btn-contact{
+/* ---------- home cta pair ---------- */
+.cta-row{display:flex;flex-wrap:wrap;gap:16px;align-items:stretch}
+.btn-purple,.btn-outline-purple{
   display:inline-flex;align-items:center;justify-content:center;
-  background:var(--accent);color:#000;border-radius:10px;
-  padding:19px 40px;font-family:var(--body);font-weight:700;font-size:16px;line-height:1;
-  letter-spacing:.005em;text-decoration:none;
-  transition:filter .18s ease,transform .18s ease;
+  border-radius:10px;padding:0 44px;min-height:64px;
+  font-family:var(--body);font-weight:700;font-size:17px;line-height:1;
+  letter-spacing:.005em;text-decoration:none;text-align:center;
+  transition:filter .18s ease,transform .18s ease,background-color .18s ease,border-color .18s ease;
 }
-.btn-contact:hover{filter:brightness(1.09)}
-.btn-contact:active{transform:translateY(1px)}
-.btn-contact:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.contact-block .contact-list{margin-top:0}
-.contact-block .contact-name{font-size:clamp(24px,2.6vw,34px)}
+.btn-purple{background:#8043E6;color:#fff;border:2px solid #8043E6}
+.btn-purple:hover{filter:brightness(1.09)}
+.btn-outline-purple{background:transparent;color:#fff;border:2px solid #5f5878}
+.btn-outline-purple:hover{border-color:#a862f8}
+.btn-purple:active,.btn-outline-purple:active{transform:translateY(1px)}
+.btn-purple:focus-visible,.btn-outline-purple:focus-visible{outline:2px solid #fff;outline-offset:3px}
 
 /* ---------- whatsapp cta ---------- */
 .wa-cta{margin-top:64px;margin-bottom:6px}
@@ -175,9 +174,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .wa-btn:focus-visible{outline:2px solid #fff;outline-offset:4px}
 .wa-glyph{width:24px;height:24px;flex:none;fill:#fff}
 @media (max-width:900px){
-  .contact-cta-row{margin-bottom:26px}
-  .btn-contact{display:flex;width:100%;padding:19px 24px;min-height:56px}
-  .contact-block .contact-name{font-size:clamp(20px,6vw,26px)}
+  .cta-row{flex-direction:column;gap:12px}
+  .btn-purple,.btn-outline-purple{display:flex;width:100%;padding:0 22px;min-height:56px;font-size:16px}
   .wa-cta{margin-top:44px}
   .wa-btn{display:flex;width:100%;justify-content:center;padding:17px 22px;font-size:16px;min-height:54px}
 }
