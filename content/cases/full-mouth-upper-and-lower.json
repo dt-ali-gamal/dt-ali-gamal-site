@@ -1,16 +1,11 @@
 {
-  "title": "6 Unit Anterior Upper",
+  "title": "6 Single Crowns — Upper Anterior",
   "category": "Crown",
-  "order": 1,
-  "note": "Full-arch rehabilitation, upper and lower",
+  "order": 5,
+  "note": "Six separate units, upper anterior",
   "images": [
     "/assets/cases/Screenshot 2026-12-05 111249.png"
   ],
-  "html_file": "/assets/interactive/23.html",
-  "description": "Full-mouth rehabilitation designed in exocad for the upper and lower arch. The occlusion was set first and the anatomy built to it, so the esthetics follow function instead of the other way round. Margins were kept precise for adaptation, and the anatomy was shaped to this case's own proportions rather than a generic template.",
-  "facts": [
-    {
-      "label": "Design — exocad Scope — Full arch, upper and lower Focus — Occlusion, marginal fit, natural anatomy"
-    }
-  ]
+  "html_file": "/assets/interactive/6 unit anterior upper.html",
+  "description": "Six single crowns for the upper anterior, designed in exocad as separate units with no connectors. The occlusion was set first and the anatomy built to it, so the bite stays right while the shape follows the case's own proportions. Margins were kept precise for adaptation"
 }
