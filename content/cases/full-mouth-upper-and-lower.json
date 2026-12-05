@@ -1,0 +1,16 @@
+{
+  "title": " Full Mouth — Upper and Lower",
+  "category": "Full Arch",
+  "order": 100,
+  "note": "Full-arch rehabilitation, upper and lower",
+  "images": [
+    "/assets/cases/WhatsApp Image 2026-12-02 at 5.27.22 PM.jpeg"
+  ],
+  "html_file": "/assets/interactive/23.html",
+  "description": "Full-mouth rehabilitation designed in exocad for the upper and lower arch. The occlusion was set first and the anatomy built to it, so the esthetics follow function instead of the other way round. Margins were kept precise for adaptation, and the anatomy was shaped to this case's own proportions rather than a generic template.",
+  "facts": [
+    {
+      "label": "Design — exocad Scope — Full arch, upper and lower Focus — Occlusion, marginal fit, natural anatomy"
+    }
+  ]
+}
