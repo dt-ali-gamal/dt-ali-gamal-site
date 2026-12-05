@@ -146,31 +146,31 @@ function videoCards() {
   return block((videos.length ? videos : SAMPLE_VIDEOS).map(videoCard));
 }
 
-const FIT_SCRIPT = `<script>
-(function(){
-  var CSS = '@media (max-width:700px){' +
-    '.cad-sidebar,.cad-engine-build,.cad-background-icon,.cad-show-hide-seperator,.cad-main-button,.cad-list-camera-fov{display:none!important}' +
-    'html:not(.ec-open) .cad-show-hide-list{display:none!important}' +
-    '.cad-main-folder-button{z-index:20!important}' +
-    '}';
-  document.querySelectorAll('iframe[data-fit]').forEach(function(f){
-    function apply(){
-      try {
-        var d = f.contentDocument; if (!d || !d.head) return;
-        if (!d.getElementById('ec-fit')) {
-          var s = d.createElement('style'); s.id = 'ec-fit'; s.textContent = CSS; d.head.appendChild(s);
-          d.addEventListener('click', function(e){
-            var t = e.target; if (t && t.closest && t.closest('.cad-main-folder-button')) d.documentElement.classList.toggle('ec-open');
-          }, true);
-        }
-        f.contentWindow.dispatchEvent(new Event('resize'));
-      } catch (e) {}
-    }
-    f.addEventListener('load', function(){ [0,400,1500,4000].forEach(function(t){ setTimeout(apply, t); }); });
-    window.addEventListener('orientationchange', function(){ setTimeout(apply, 300); });
-  });
-})();
-</script>`;
+// Interactive viewers (exocad webviews) paint their own purple viewport and ship a
+// desktop-sized UI. Both are fixed inside the file at build time, so the iframe needs
+// no access to its own document from the page and can stay in a locked-down sandbox.
+const VIEWER_CSS = 'body{background-color:#000!important}' +
+  '@media (max-width:700px){' +
+  '.cad-sidebar,.cad-engine-build,.cad-background-icon,.cad-show-hide-seperator,.cad-main-button,.cad-list-camera-fov{display:none!important}' +
+  'html:not(.ec-open) .cad-show-hide-list{display:none!important}' +
+  '.cad-main-folder-button{z-index:20!important}' +
+  '}';
+const VIEWER_JS = '<script>(function(){' +
+  'document.addEventListener("click",function(e){' +
+  'var t=e.target;if(t&&t.closest&&t.closest(".cad-main-folder-button"))document.documentElement.classList.toggle("ec-open");' +
+  '},true);' +
+  '})();<\/script>';
+
+// Recolour the 3D background to the site's black and drop the mobile UI rules in.
+// The uploaded file and the model are left as they are; only these values change.
+function restyleViewer(html) {
+  return html
+    .replace(/BackgroundColor=\d+/g, 'BackgroundColor=0')
+    .replace(/DentalWebGL\.BackgroundColor\s*=\s*0x[0-9A-Fa-f]+/g, 'DentalWebGL.BackgroundColor = 0x000000')
+    .replace(/USER_BACKGROUND_COLOR_ID,"0x[0-9A-Fa-f]{6}"/g, 'USER_BACKGROUND_COLOR_ID,"0x000000"')
+    .replace(/<\/head>/i, `<style>${VIEWER_CSS}</style></head>`)
+    .replace(/<\/body>/i, `${VIEWER_JS}</body>`);
+}
 
 function casePage(c, prev, next) {
   let s = rd(join(ROOT, 'templates/case.html'));
@@ -205,10 +205,9 @@ function casePage(c, prev, next) {
   const interactive = hf ? block([
     '  <section class="wrap case-interactive" id="viewer">',
     c.html_label ? `    <p class="case-interactive-label">${esc(c.html_label)}</p>` : '',
-    `    <div class="case-interactive-frame"><iframe data-fit src="${esc(rel(hf, '../'))}" title="${esc(c.html_label || c.title)}" loading="lazy" allow="fullscreen" allowfullscreen sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock allow-modals"></iframe></div>`,
+    `    <div class="case-interactive-frame"><iframe data-fit src="${esc(rel(hf, '../'))}" title="${esc(c.html_label || c.title)}" loading="lazy" allow="fullscreen" allowfullscreen sandbox="allow-scripts"></iframe></div>`,
     `    <p class="case-interactive-link"><a href="${esc(rel(hf, '../'))}" target="_blank" rel="noopener">Open full screen \u2197</a></p>`,
-    '  </section>',
-    FIT_SCRIPT].filter(Boolean)) : '';
+    '  </section>'].filter(Boolean)) : '';
   s = put(s, 'CASE_INTERACTIVE', interactive);
   s = put(s, 'FOOTER_LINKS', footerLinks('../'));
   return s;
@@ -217,6 +216,17 @@ function casePage(c, prev, next) {
 rmSync(DIST, { recursive: true, force: true });
 mkdirSync(join(DIST, 'cases'), { recursive: true });
 for (const d of ['css', 'js', 'assets', 'admin']) if (existsSync(join(ROOT, d))) cpSync(join(ROOT, d), join(DIST, d), { recursive: true });
+
+const interactiveDist = join(DIST, 'assets/interactive');
+if (existsSync(interactiveDist)) {
+  for (const f of readdirSync(interactiveDist)) {
+    if (!/\.html$/i.test(f)) continue;
+    const p = join(interactiveDist, f);
+    const before = rd(p);
+    const after = restyleViewer(before);
+    if (after !== before) writeFileSync(p, after);
+  }
+}
 
 const aboutLines = (site.about?.paragraphs || []).filter(Boolean).map((p) => `        <p>${esc(p)}</p>`);
 if (site.about?.note) aboutLines.push(`        <p class="about-note">${esc(site.about.note)}</p>`);
