@@ -9,6 +9,16 @@ media:
     input: assets/interactive
     output: /assets/interactive
     extensions: [html]
+  - name: videos
+    label: Videos
+    input: assets/video
+    output: /assets/video
+    categories: [video]
+  - name: video_covers
+    label: Video covers
+    input: assets/video
+    output: /assets/video
+    categories: [image]
 
 content:
   - name: cases
@@ -70,6 +80,42 @@ content:
           - name: value
             label: Value
             type: string
+
+  - name: videos
+    label: Videos
+    type: collection
+    path: content/videos
+    format: json
+    filename: "{primary}.json"
+    view:
+      primary: title
+      fields: [title, order]
+      sort: [order, title]
+    default:
+      sort: order
+      order: asc
+    fields:
+      - name: title
+        label: Video title
+        type: string
+        required: true
+      - name: order
+        label: Order (lower shows first)
+        type: number
+        default: 100
+      - name: description
+        label: Short description (optional)
+        type: text
+      - name: video
+        label: Video file
+        type: file
+        required: true
+        description: An MP4 straight from the phone is fine. Keep it short, about a minute, and under 25 MB — the site is free hosting with a 1 GB limit, and GitHub refuses single files over 100 MB.
+      - name: cover
+        label: Cover image (the picture on the card)
+        type: image
+        required: true
+        description: A screenshot or a photo from the video. Landscape works best.
 
   - name: categories
     label: Categories (groups)
