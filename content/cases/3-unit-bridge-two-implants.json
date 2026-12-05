@@ -1,0 +1,17 @@
+{
+  "title": "3-Unit Bridge — Two Implants",
+  "category": "Implant-Supported Restorations",
+  "order": 2,
+  "note": "Three-unit bridge on two implants",
+  "images": [
+    "/assets/cases/3-3-unit-bridge-two-implants-render.jpg"
+  ],
+  "html_file": "/assets/interactive/4-3-unit-bridge-two-implants-webview.html",
+  "description": "A three-unit bridge on two implants, designed in exocad. The implant positions set the emergence first, then the anatomy was built to the occlusion so the bite is carried evenly across the bridge. Margins and the pontic base were shaped to keep the tissue contact clean.",
+  "facts": [
+    { "label": "Design", "value": "exocad" },
+    { "label": "Units", "value": "3-unit bridge" },
+    { "label": "Support", "value": "2 implants" },
+    { "label": "Focus", "value": "Emergence, occlusion, tissue contact" }
+  ]
+}
