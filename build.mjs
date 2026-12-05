@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ROOT = process.cwd();
@@ -19,6 +19,11 @@ const block = (lines) => lines.join('\n');
 const rel = (p, prefix = '') => (String(p || '').startsWith('/') ? prefix + String(p).slice(1) : String(p || ''));
 
 const site = JSON.parse(rd(join(ROOT, 'content/site.json')));
+const videosDir = join(ROOT, 'content/videos');
+const videos = (existsSync(videosDir) ? readdirSync(videosDir).filter((f) => f.endsWith('.json')) : [])
+  .map((f) => ({ slug: f.replace(/\.json$/, ''), ...JSON.parse(rd(join(videosDir, f))) }))
+  .filter((v) => v && String(v.video || '').trim())
+  .sort((a, b) => (Number(a.order) || 9999) - (Number(b.order) || 9999) || String(a.title).localeCompare(String(b.title)));
 const casesDir = join(ROOT, 'content/cases');
 const cases = readdirSync(casesDir).filter((f) => f.endsWith('.json'))
   .map((f) => ({ slug: f.replace(/\.json$/, ''), ...JSON.parse(rd(join(casesDir, f))) }))
@@ -112,6 +117,35 @@ function categoryBlocks() {
 }
 
 
+// Shown until Ali adds his first video in the CMS, so the page never looks empty.
+const SAMPLE_VIDEOS = [
+  { title: 'Crown design walkthrough', video: 'assets/video/sample-01.mp4', cover: 'assets/video/sample-01.jpg', description: 'A short walkthrough of a single crown, from the scan to the finished design.' },
+  { title: 'Full arch assembly', video: 'assets/video/sample-02.mp4', cover: 'assets/video/sample-02.jpg', description: 'How a full arch comes together on four implants, piece by piece.' },
+  { title: 'exocad timelapse', video: 'assets/video/sample-03.mp4', cover: 'assets/video/sample-03.jpg', description: 'A design session sped up, start to finish.' },
+];
+
+const VIDEO_LEDE = 'Case walkthroughs and educational videos, playing right here on the site.';
+const VIDEO_LEDE_SAMPLES = ' The three below are samples until the real videos are uploaded.';
+
+function videoCard(v) {
+  const cover = String(v.cover || '').trim();
+  const desc = String(v.description || '').trim();
+  return [
+    `      <button class="video-card" data-video="${esc(rel(v.video))}" data-title="${esc(v.title)}">`,
+    '        <div class="video-cover">',
+    cover ? `          <img src="${esc(rel(cover))}" alt="" width="960" height="540" loading="lazy">` : '',
+    '          <span class="play"><span></span></span>',
+    '        </div>',
+    `        <p class="video-title">${esc(v.title)}</p>`,
+    desc ? `        <p class="video-desc">${esc(desc)}</p>` : '',
+    '      </button>',
+  ].filter(Boolean).join('\n');
+}
+
+function videoCards() {
+  return block((videos.length ? videos : SAMPLE_VIDEOS).map(videoCard));
+}
+
 const FIT_SCRIPT = `<script>
 (function(){
   var CSS = '@media (max-width:700px){' +
@@ -193,7 +227,11 @@ for (const [cat] of CATS) { const c = cases.find((x) => x.category === cat); if 
 const pages = {
   'index.html': { CASES_HOME: homeCards(home.slice(0, 5)), CASE_COUNT: pad(Math.min(home.length, 5)), FOOTER_LINKS: footerLinks() },
   'cases.html': { CASES_ALL: categoryBlocks(), CASES_LEDE: esc(site.cases_lede || ''), FOOTER_LINKS: footerLinks() },
-  'videos.html': { FOOTER_LINKS: footerLinks() },
+  'videos.html': {
+    VIDEO_LEDE: esc(VIDEO_LEDE + (videos.length ? '' : VIDEO_LEDE_SAMPLES)),
+    VIDEO_CARDS: videoCards(),
+    FOOTER_LINKS: footerLinks(),
+  },
   'about.html': { ABOUT_TEXT: block(aboutLines), FOOTER_LINKS: footerLinks() },
   'contact.html': { CONTACT_LIST: contactList(), CONTACT_LEDE: esc(site.contact?.lede || ''), FOOTER_LINKS: footerLinks() },
 };
@@ -209,4 +247,11 @@ cases.forEach((c, i) => {
   const next = cases[(i + 1) % cases.length];
   writeFileSync(join(DIST, 'cases', c.slug + '.html'), casePage(c, prev, next));
 });
-console.log(`built ${cases.length} cases, ${Object.keys(pages).length} pages -> dist/`);
+// GitHub Pages blocks files over 100 MB and the free site holds about 1 GB, so warn early.
+for (const v of videos) {
+  const p = join(ROOT, String(v.video).replace(/^\//, ''));
+  if (!existsSync(p)) { console.warn(`video file missing: ${v.video} (${v.title})`); continue; }
+  const mb = statSync(p).size / 1048576;
+  if (mb > 50) console.warn(`large video: ${v.video} is ${mb.toFixed(1)} MB — GitHub refuses files over 100 MB and the free site holds about 1 GB total.`);
+}
+console.log(`built ${cases.length} cases, ${videos.length} videos, ${Object.keys(pages).length} pages -> dist/`);
