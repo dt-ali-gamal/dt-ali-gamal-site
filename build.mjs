@@ -161,6 +161,7 @@ const VIEWER_CSS = 'body{background-color:#000!important}' +
 function restyleViewer(html) {
   return html
     .replace(/BackgroundColor=\d+/g, 'BackgroundColor=0')
+    .replace(/BackgroundColorDark=\d+/g, 'BackgroundColorDark=0')
     .replace(/DentalWebGL\.BackgroundColor\s*=\s*0x[0-9A-Fa-f]+/g, 'DentalWebGL.BackgroundColor = 0x000000')
     .replace(/USER_BACKGROUND_COLOR_ID,"0x[0-9A-Fa-f]{6}"/g, 'USER_BACKGROUND_COLOR_ID,"0x000000"')
     .replace(/<\/head>/i, `<style>${VIEWER_CSS}</style></head>`);
