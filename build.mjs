@@ -152,14 +152,9 @@ function videoCards() {
 const VIEWER_CSS = 'body{background-color:#000!important}' +
   '@media (max-width:700px){' +
   '.cad-sidebar,.cad-engine-build,.cad-background-icon,.cad-show-hide-seperator,.cad-main-button,.cad-list-camera-fov{display:none!important}' +
-  'html:not(.ec-open) .cad-show-hide-list{display:none!important}' +
   '.cad-main-folder-button{z-index:20!important}' +
   '}';
-const VIEWER_JS = '<script>(function(){' +
-  'document.addEventListener("click",function(e){' +
-  'var t=e.target;if(t&&t.closest&&t.closest(".cad-main-folder-button"))document.documentElement.classList.toggle("ec-open");' +
-  '},true);' +
-  '})();<\/script>';
+
 
 // Recolour the 3D background to the site's black and drop the mobile UI rules in.
 // The uploaded file and the model are left as they are; only these values change.
@@ -168,8 +163,7 @@ function restyleViewer(html) {
     .replace(/BackgroundColor=\d+/g, 'BackgroundColor=0')
     .replace(/DentalWebGL\.BackgroundColor\s*=\s*0x[0-9A-Fa-f]+/g, 'DentalWebGL.BackgroundColor = 0x000000')
     .replace(/USER_BACKGROUND_COLOR_ID,"0x[0-9A-Fa-f]{6}"/g, 'USER_BACKGROUND_COLOR_ID,"0x000000"')
-    .replace(/<\/head>/i, `<style>${VIEWER_CSS}</style></head>`)
-    .replace(/<\/body>/i, `${VIEWER_JS}</body>`);
+    .replace(/<\/head>/i, `<style>${VIEWER_CSS}</style></head>`);
 }
 
 function casePage(c, prev, next) {
