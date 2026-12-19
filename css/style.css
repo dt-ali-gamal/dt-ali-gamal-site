@@ -457,3 +457,94 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .why-goal .goal-ar{font-family:var(--body);font-weight:700;letter-spacing:0;font-size:1.12em}
 .why-goal{font-size:clamp(19px,1.9vw,27px);line-height:1.75;color:var(--fg);margin:40px 0 0;padding:26px 0 0}
 @media (max-width:900px){.why{padding-top:36px}.why-head{margin-bottom:26px;gap:6px}.why-title{font-size:clamp(38px,12vw,64px)}.why-title-ar{width:100%;text-align:right}.why-list li{padding:16px 0}.why-sub{margin-top:34px}}
+
+/* ---------- customer service chat (bottom-left) ---------- */
+.dtc{
+  position:fixed; left:20px; bottom:calc(20px + env(safe-area-inset-bottom,0px));
+  z-index:9000; font-family:var(--body);
+}
+.dtc-launcher{
+  position:relative; display:flex; align-items:center; justify-content:center;
+  width:58px; height:58px; border-radius:50%;
+  background:#0d0d0d; border:1px solid rgba(226,87,31,.5); color:var(--accent);
+  box-shadow:0 12px 30px rgba(0,0,0,.6);
+  transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.dtc-launcher:hover{transform:translateY(-2px); border-color:var(--accent); box-shadow:0 16px 34px rgba(0,0,0,.62), 0 0 22px rgba(226,87,31,.26)}
+.dtc-launcher:active{transform:translateY(0)}
+.dtc-launcher:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+.dtc-launcher svg{width:31px; height:31px; display:block}
+
+.dtc-panel{
+  position:absolute; left:0; bottom:74px;
+  display:flex; flex-direction:column;
+  width:352px; max-width:calc(100vw - 32px);
+  max-height:min(560px, calc(100vh - 120px));
+  background:#0a0a0a; border:1px solid #242424; border-radius:16px; overflow:hidden;
+  box-shadow:0 26px 60px rgba(0,0,0,.66);
+  transform-origin:bottom left;
+  opacity:0; visibility:hidden; transform:translateY(12px) scale(.985);
+  transition:opacity .22s ease, transform .22s ease, visibility .22s;
+}
+.dtc.is-open .dtc-panel{opacity:1; visibility:visible; transform:none}
+
+.dtc-head{display:flex; align-items:center; gap:11px; padding:13px 14px; border-bottom:1px solid #1b1b1b; background:#0d0d0d}
+.dtc-head-mark{display:flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:50%; border:1px solid rgba(226,87,31,.45); color:var(--accent); flex:0 0 auto}
+.dtc-head-mark svg{width:19px; height:19px}
+.dtc-head-text{flex:1 1 auto; min-width:0}
+.dtc-title{margin:0; font-family:var(--display); font-weight:700; font-size:14.5px; letter-spacing:-.01em; color:#fff}
+.dtc-sub{margin:3px 0 0; font-family:var(--mono); font-size:8.5px; letter-spacing:.17em; text-transform:uppercase; color:var(--dim)}
+.dtc-close{flex:0 0 auto; width:30px; height:30px; border-radius:8px; color:var(--dim); font-size:19px; line-height:1; display:flex; align-items:center; justify-content:center; transition:color .15s ease, background .15s ease}
+.dtc-close:hover{color:#fff; background:#1a1a1a}
+.dtc-close:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+.dtc-body{
+  flex:1 1 auto; min-height:120px; overflow-y:auto; overscroll-behavior:contain;
+  display:flex; flex-direction:column; gap:9px; padding:14px;
+  background:#060606; scrollbar-width:thin;
+}
+.dtc-msg{max-width:88%; padding:9px 12px; border-radius:13px; font-size:13.5px; line-height:1.66}
+.dtc-msg p{margin:0}
+.dtc-in{align-self:flex-start; background:#161616; border:1px solid #242424; color:#e9e6e2; border-end-start-radius:4px}
+.dtc-me{align-self:flex-end; background:var(--accent); color:#0a0a0a; font-weight:500; border-end-end-radius:4px}
+
+.dtc-typing p{display:flex; gap:4px; padding:3px 1px}
+.dtc-typing i{width:6px; height:6px; border-radius:50%; background:#8b8884; animation:dtcBlink 1.05s infinite}
+.dtc-typing i:nth-child(2){animation-delay:.16s}
+.dtc-typing i:nth-child(3){animation-delay:.32s}
+@keyframes dtcBlink{0%,60%,100%{opacity:.28}30%{opacity:1}}
+
+.dtc-suggest{display:flex; flex-direction:column; gap:7px; margin-top:4px}
+.dtc-chip{
+  text-align:right; padding:10px 12px; border-radius:10px; border:1px solid #2a2a2a;
+  background:#101010; color:#dbd8d4; font-size:12.5px; line-height:1.5;
+  transition:border-color .15s ease, color .15s ease, background .15s ease;
+}
+.dtc-chip:hover{border-color:rgba(226,87,31,.75); color:#fff; background:#141414}
+.dtc-chip:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.dtc-chip.is-asked{opacity:.45; cursor:default}
+
+.dtc-foot{padding:11px 12px 12px; border-top:1px solid #1b1b1b; background:#0d0d0d}
+.dtc-wa{
+  display:flex; align-items:center; justify-content:center; gap:9px;
+  padding:12px 16px; border-radius:11px; width:100%;
+  background:linear-gradient(135deg,#e2571f 0%,#b8431a 58%,#7d2d12 100%);
+  color:#fff; font-family:var(--display); font-weight:700; font-size:14px; letter-spacing:-.01em;
+  box-shadow:0 6px 18px rgba(226,87,31,.16);
+  transition:filter .18s ease;
+}
+.dtc-wa:hover{filter:brightness(1.09)}
+.dtc-wa:focus-visible{outline:2px solid #fff; outline-offset:3px}
+.dtc-wa svg{width:17px; height:17px; fill:currentColor; flex:0 0 auto}
+
+@media (max-width:520px){
+  .dtc{left:14px; bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+  .dtc-launcher{width:54px; height:54px}
+  .dtc-launcher svg{width:28px; height:28px}
+  .dtc-panel{width:calc(100vw - 28px); bottom:68px; max-height:calc(100vh - 120px); border-radius:14px}
+  .dtc-body{padding:12px}
+  .dtc-msg{max-width:92%}
+}
+.dtc-dot{fill:#0d0d0d}
+
+.dtc-panel:focus{outline:none}

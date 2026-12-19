@@ -205,12 +205,73 @@ function casePage(c, prev, next) {
     '  </section>'].filter(Boolean)) : '';
   s = put(s, 'CASE_INTERACTIVE', interactive);
   s = put(s, 'FOOTER_LINKS', footerLinks('../'));
-  return s;
+  return withChat(s, '../');
+}
+
+// ---------- customer service chat ----------
+// The text lives in content/chat.json (edited from the Pages CMS); the widget itself is
+// plain HTML + CSS + JS with no backend and no third-party service.
+const chatPath = join(ROOT, 'content/chat.json');
+const chat = existsSync(chatPath) ? JSON.parse(rd(chatPath)) : {};
+const chatData = {
+  title: chat.title || 'خدمة العملاء',
+  subtitle: chat.subtitle || 'DT. Ali Gamal',
+  greeting: chat.greeting || '',
+  questions: (chat.questions || []).filter((q) => q && String(q.q || '').trim() && String(q.a || '').trim()),
+  whatsapp_label: chat.whatsapp_label || 'كلمني على واتساب',
+  whatsapp_message: chat.whatsapp_message || '',
+  whatsapp: (site.contact && site.contact.whatsapp_url) || '',
+};
+
+const CHAT_ICON = `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false">
+<path d="M14 32V26a18 18 0 0 1 36 0v6" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>
+<rect x="8.5" y="30" width="11" height="20" rx="5.5" stroke="currentColor" stroke-width="4.2"/>
+<rect x="44.5" y="30" width="11" height="20" rx="5.5" stroke="currentColor" stroke-width="4.2"/>
+<rect x="12" y="35.5" width="4" height="9" rx="2" fill="currentColor"/>
+<rect x="48" y="35.5" width="4" height="9" rx="2" fill="currentColor"/>
+<path d="M50 50v2a6 6 0 0 1-6 6h-6" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>
+<rect x="29.5" y="55.4" width="9" height="5.2" rx="2.6" stroke="currentColor" stroke-width="3.4"/>
+<path d="M22 17H38A6 6 0 0 1 44 23V27A6 6 0 0 1 38 33H30L24 39V33H22A6 6 0 0 1 16 27V23A6 6 0 0 1 22 17Z" fill="currentColor" stroke="var(--dtc-hole,#0d0d0d)" stroke-width="5" paint-order="stroke" stroke-linejoin="round"/>
+<circle class="dtc-dot" cx="24" cy="25" r="1.8"/>
+<circle class="dtc-dot" cx="30" cy="25" r="1.8"/>
+<circle class="dtc-dot" cx="36" cy="25" r="1.8"/>
+</svg>`;
+
+const CHAT_WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
+
+const chatWidget = () => block([
+  '<div class="dtc" data-dtc dir="rtl" lang="ar">',
+  '  <div class="dtc-panel" role="dialog" aria-modal="false" aria-labelledby="dtcTitle" tabindex="-1">',
+  '    <div class="dtc-head">',
+  `      <span class="dtc-head-mark">${CHAT_ICON}</span>`,
+  '      <div class="dtc-head-text">',
+  `        <p class="dtc-title" id="dtcTitle" data-dtc-title>${esc(chatData.title)}</p>`,
+  `        <p class="dtc-sub" data-dtc-sub>${esc(chatData.subtitle)}</p>`,
+  '      </div>',
+  '      <button class="dtc-close" type="button" aria-label="إغلاق">&times;</button>',
+  '    </div>',
+  '    <div class="dtc-body" data-dtc-body>',
+  '      <div class="dtc-suggest" data-dtc-chips></div>',
+  '    </div>',
+  '    <div class="dtc-foot">',
+  `      <a class="dtc-wa" data-dtc-wa href="${esc(chatData.whatsapp || '#')}" target="_blank" rel="noopener">${CHAT_WA_ICON}<span>${esc(chatData.whatsapp_label)}</span></a>`,
+  '    </div>',
+  '  </div>',
+  `  <button class="dtc-launcher" type="button" aria-expanded="false" aria-controls="dtcPanel" aria-label="خدمة العملاء — اسأل سؤال">${CHAT_ICON}</button>`,
+  '</div>',
+]);
+
+function withChat(html, prefix = '') {
+  if (!html.includes('</body>')) return html;
+  return html.replace('</body>', `${chatWidget()}\n<script src="${prefix}js/chat-data.js"></script>\n<script src="${prefix}js/chat.js"></script>\n</body>`);
 }
 
 rmSync(DIST, { recursive: true, force: true });
 mkdirSync(join(DIST, 'cases'), { recursive: true });
 for (const d of ['css', 'js', 'assets', 'admin']) if (existsSync(join(ROOT, d))) cpSync(join(ROOT, d), join(DIST, d), { recursive: true });
+// the widget's text, generated from content/chat.json so the CMS edits flow through
+writeFileSync(join(DIST, 'js/chat-data.js'),
+  'window.DT_CHAT = ' + JSON.stringify(chatData).replace(/</g, '\\u003c') + ';\n');
 
 const interactiveDist = join(DIST, 'assets/interactive');
 if (existsSync(interactiveDist)) {
@@ -244,7 +305,7 @@ for (const [file, repl] of Object.entries(pages)) {
   let s = rd(join(ROOT, file));
   for (const [k, v] of Object.entries(repl)) s = put(s, k, v);
   if (s.includes('<!--@')) throw new Error('unreplaced marker in ' + file);
-  writeFileSync(join(DIST, file), s);
+  writeFileSync(join(DIST, file), withChat(s));
 }
 
 cases.forEach((c, i) => {
